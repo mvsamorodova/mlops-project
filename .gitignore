@@ -1,0 +1,15 @@
+.venv*/
+.local/
+.env
+*.py[cod]
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.DS_Store
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.user.yml
+mlruns/
+mlops-project.zip

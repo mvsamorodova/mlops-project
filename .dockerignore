@@ -1,0 +1,12 @@
+.git
+.venv*
+.local
+.env
+**/__pycache__
+**/.pytest_cache
+dbt/target
+dbt/logs
+dbt/.user.yml
+mlruns
+mlops-project.zip
+.ruff_cache

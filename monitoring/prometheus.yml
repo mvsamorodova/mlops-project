@@ -1,0 +1,15 @@
+global:
+  scrape_interval: 5s
+scrape_configs:
+  - job_name: scorer
+    static_configs:
+      - targets: ["scorer:9101"]
+  - job_name: writer
+    static_configs:
+      - targets: ["writer:9101"]
+  - job_name: api
+    static_configs:
+      - targets: ["api:8000"]
+  - job_name: node
+    static_configs:
+      - targets: ["node-exporter:9100"]

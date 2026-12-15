@@ -1,0 +1,8 @@
+{
+  "event_id": "e-42",
+  "run_id": "r-7",
+  "anomaly_score": 0.5732602968612843,
+  "threshold": 0.5902056555506524,
+  "is_anomaly": false,
+  "model_version": "1"
+}

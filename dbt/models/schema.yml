@@ -1,0 +1,21 @@
+version: 2
+sources:
+  - name: raw
+    schema: public
+    tables:
+      - name: observations
+      - name: predictions
+      - name: labels
+models:
+  - name: stg_predictions
+    description: Результаты скоринга с исходными метриками и доступной разметкой
+    columns:
+      - name: event_id
+        tests: [unique, not_null]
+      - name: model_version
+        tests: [not_null]
+  - name: mart_hourly
+    description: Статистика по часу UTC, прогону, объекту и версии модели
+    columns:
+      - name: anomaly_rate
+        tests: [not_null]

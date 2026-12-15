@@ -1,0 +1,12 @@
+anomaly:
+  target: local
+  outputs:
+    local:
+      type: postgres
+      host: "{{ env_var('PGHOST', 'postgres') }}"
+      port: "{{ env_var('PGPORT', '5432') | int }}"
+      user: "{{ env_var('PGUSER', 'demo') }}"
+      password: "{{ env_var('PGPASSWORD', 'demo') }}"
+      dbname: "{{ env_var('PGDATABASE', 'anomaly') }}"
+      schema: analytics
+      threads: 2

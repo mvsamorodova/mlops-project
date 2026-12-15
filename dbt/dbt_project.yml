@@ -1,0 +1,10 @@
+name: anomaly
+version: '1.0'
+config-version: 2
+profile: anomaly
+models:
+  anomaly:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

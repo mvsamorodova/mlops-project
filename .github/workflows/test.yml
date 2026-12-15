@@ -1,0 +1,36 @@
+name: Docker Compose
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check anomaly scripts tests dags
+      - run: python -m pytest -q
+      - run: docker compose config -q
+      - run: docker compose up -d --build --wait --wait-timeout 600
+      - run: docker compose exec -T api python -m scripts.smoke --reload
+      - name: Verify demo events and monitoring
+        run: |
+          run_id=$(docker compose exec -T api python -m anomaly.demo)
+          python scripts/check_stack.py "$run_id"
+      - name: Check Airflow
+        run: |
+          docker compose exec -T airflow airflow dags test data_quality 2026-01-01
+          docker compose exec -T airflow airflow dags test build_marts 2026-01-01
+          docker compose exec -T airflow airflow dags test retrain_model 2026-01-01
+      - name: Verify hourly mart
+        run: |
+          docker compose exec -T postgres psql -U demo -d anomaly -tAc \
+            "SELECT sum(labeled) FROM analytics.mart_hourly" | grep -x 120
+          docker compose ps -a
+      - if: failure()
+        run: docker compose logs --tail 80
+      - if: always()
+        run: docker compose down

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "event_id": "e-42",
+  "run_id": "r-7",
+  "entity_id": "s-1",
+  "event_time": "2026-12-01T10:00:00Z",
+  "metrics": {"count": 120, "rate": 0.03, "p95_ms": 410}
+}
