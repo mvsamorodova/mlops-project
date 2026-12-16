@@ -1,0 +1,61 @@
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: pipeline
+    folder: Anomaly detection
+    interval: 1m
+    rules:
+      - uid: scorer_latency
+        title: Scorer p95 above 2 seconds
+        condition: C
+        for: 2m
+        noDataState: OK
+        execErrState: Error
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            relativeTimeRange: {from: 300, to: 0}
+            model:
+              expr: histogram_quantile(0.95, sum by (le) (rate(anomaly_duration_seconds_bucket{step="scorer"}[5m])))
+              instant: true
+              refId: A
+          - refId: B
+            datasourceUid: __expr__
+            relativeTimeRange: {from: 0, to: 0}
+            model: {type: reduce, expression: A, reducer: last, refId: B}
+          - refId: C
+            datasourceUid: __expr__
+            relativeTimeRange: {from: 0, to: 0}
+            model:
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: {type: gt, params: [2]}
+              refId: C
+      - uid: scorer_missing_events
+        title: Submitted events without scorer output
+        condition: C
+        for: 1m
+        noDataState: OK
+        execErrState: Error
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            relativeTimeRange: {from: 300, to: 0}
+            model:
+              expr: sum(increase(anomaly_events_submitted_total[5m])) > 0 and (sum(increase(anomaly_processed_total{step="scorer",status="ok"}[5m])) or vector(0)) < 0.5 * sum(increase(anomaly_events_submitted_total[5m]))
+              instant: true
+              refId: A
+          - refId: B
+            datasourceUid: __expr__
+            relativeTimeRange: {from: 0, to: 0}
+            model: {type: reduce, expression: A, reducer: last, refId: B}
+          - refId: C
+            datasourceUid: __expr__
+            relativeTimeRange: {from: 0, to: 0}
+            model:
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: {type: gt, params: [0]}
+              refId: C

@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 40,
+  "version": 1,
+  "timezone": "browser",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "refresh": "5s",
+  "tags": [
+    "anomaly",
+    "mlops"
+  ],
+  "annotations": {
+    "list": []
+  },
+  "title": "Поток и состояние модели",
+  "uid": "anomaly-pipeline",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Скорость обработки",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "format": "time_series",
+          "expr": "sum by (step) (rate(anomaly_processed_total{status=\"ok\"}[1m]))"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Задержка p95, с",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "format": "time_series",
+          "expr": "histogram_quantile(0.95, sum by (step, le) (rate(anomaly_duration_seconds_bucket[1m])))"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Распределение оценок",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "format": "time_series",
+          "expr": "sum by (le) (rate(anomaly_score_bucket{step=\"scorer\"}[5m]))"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Отставание Kafka",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "format": "time_series",
+          "expr": "sum by (step) (anomaly_lag)"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Загрузки версий модели",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "format": "time_series",
+          "expr": "sum by (version) (anomaly_model_loads_total)"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Ошибки обработки",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "format": "time_series",
+          "expr": "sum by (step) (rate(anomaly_processed_total{status!=\"ok\"}[5m]))"
+        }
+      ]
+    }
+  ]
+}

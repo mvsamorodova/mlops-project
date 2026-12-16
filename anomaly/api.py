@@ -6,7 +6,7 @@ from typing import Annotated
 import psycopg
 from confluent_kafka import KafkaException
 from fastapi import FastAPI, HTTPException, Query, Response
-from prometheus_client import CONTENT_TYPE_LATEST, Histogram, generate_latest
+from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
 from pydantic import AwareDatetime, BaseModel, Field
 
 from anomaly import db, stream
@@ -16,6 +16,7 @@ from anomaly.registry import LiveModel
 logging.basicConfig(level=logging.INFO)
 model = LiveModel()
 duration = Histogram("anomaly_http_score_seconds", "Synchronous prediction time")
+submitted = Counter("anomaly_events_submitted", "Accepted observations")
 
 
 @asynccontextmanager
@@ -76,6 +77,7 @@ def score(event: Event) -> Prediction:
 def enqueue(event: Event):
     try:
         stream.send(app.state.producer, stream.EVENTS, event.event_id, event.model_dump_json())
+        submitted.inc()
     except (KafkaException, BufferError) as error:
         raise HTTPException(503, "Delivery failed") from error
     return {"event_id": event.event_id, "run_id": event.run_id}

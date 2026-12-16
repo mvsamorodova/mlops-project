@@ -27,10 +27,29 @@ curl -fsS 'http://localhost:8000/predictions?limit=5'
 | FastAPI и Swagger | [localhost:8000/docs](http://localhost:8000/docs) |
 | Реестр и эксперименты MLflow | [localhost:5500](http://localhost:5500) |
 | Airflow | [localhost:8081](http://localhost:8081), admin / demo |
+| Streamlit | [localhost:8501](http://localhost:8501) |
+| Grafana | [localhost:3000](http://localhost:3000), admin / demo |
 | Prometheus | [localhost:9090/targets](http://localhost:9090/targets) |
 | Метрики скорера и записи | [9101](http://localhost:9101/metrics), [9102](http://localhost:9102/metrics) |
 | PostgreSQL | `127.0.0.1:15432`, база anomaly, demo / demo |
 | Kafka | `127.0.0.1:19092` |
+
+## Интерфейс и мониторинг
+
+Streamlit открывается на `http://localhost:8501`. В режиме "Пример" он читает `examples/history.json` без API. В режиме "API" выбери объект, сценарий, длительность и силу сбоя, затем запусти симуляцию. Интерфейс отправляет минутные события и метки, ожидает результаты до 30 секунд и показывает число полученных прогнозов. Фильтры позволяют выбрать запуск, объект, период, версию модели и флаг. Известные интервалы сбоя выделены на графике отдельно от срабатываний модели.
+
+Чтобы посмотреть пример без бэкенда, установи зависимости интерфейса и запусти его из корня проекта:
+
+```sh
+python -m pip install -r ui/requirements.txt
+streamlit run ui/app.py
+```
+
+Grafana открывается на `http://localhost:3000`. Дашборд "Поток и состояние модели" показывает скорость обработки, задержку p95, оценки, отставание, загрузки моделей и ошибки. Дашборд "История прогнозов" читает PostgreSQL и фильтруется по запуску, объекту и версии модели. Историческая витрина `analytics.mart_hourly` доступна в PostgreSQL после сборки DAG `build_marts`; дашборд использует свежие записи `public.observations`, `public.predictions` и `public.labels`.
+
+Для проверки отправь два запуска из Streamlit с разными сценариями, переключи фильтр `run_id` в Grafana и убедись, что линии и таблица изменились. Правила Grafana отслеживают p95 скорера выше 2 секунд и ситуацию, когда за последние пять минут скорер обработал меньше половины принятых API событий. Конфигурация источников, дашбордов и алертов лежит в `monitoring/grafana/`.
+
+[Продуктовый слайд](docs/product-slide.svg) кратко показывает путь от наблюдения до проверки сигнала.
 
 ## Архитектура
 

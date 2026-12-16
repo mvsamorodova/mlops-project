@@ -89,6 +89,16 @@ services:
       timeout: 6s
       retries: 25
 
+  interface:
+    build:
+      context: .
+      dockerfile: ui/Dockerfile
+    environment:
+      API_URL: http://api:8000
+    depends_on:
+      api: {condition: service_healthy}
+    ports: ["127.0.0.1:8501:8501"]
+
   scorer:
     <<: *backend
     command: python -m anomaly.stream scorer
@@ -135,8 +145,24 @@ services:
   node-exporter:
     image: prom/node-exporter:v1.9.1
 
+  grafana:
+    image: grafana/grafana:11.6.1
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: demo
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      prometheus: {condition: service_started}
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/etc/grafana/dashboards:ro
+
 volumes:
   database:
   registry:
   broker:
   airflow_data:
+  grafana_data:
