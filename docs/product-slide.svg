@@ -5,28 +5,28 @@
   <rect x="72" y="64" width="8" height="94" rx="4" fill="#4569a8"/>
   <text x="110" y="109" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#4569a8">ПРОДУКТ</text>
   <text x="110" y="164" font-family="Arial, sans-serif" font-size="52" font-weight="700" fill="#192235">Детекция аномалий в потоке метрик</text>
-  <text x="110" y="218" font-family="Arial, sans-serif" font-size="27" fill="#526074">Помогает аналитику замечать отклонения и проверять, что произошло.</text>
+  <text x="110" y="218" font-family="Arial, sans-serif" font-size="27" fill="#526074">Дежурный аналитик видит, когда начался сбой и какие показатели изменились.</text>
 
   <rect x="110" y="292" width="410" height="330" rx="18" fill="#ffffff" stroke="#d8dfe8" stroke-width="2"/>
   <text x="145" y="348" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#4569a8">01  НАБЛЮДЕНИЕ</text>
-  <text x="145" y="404" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#192235">Минута за минутой</text>
-  <text x="145" y="463" font-family="Arial, sans-serif" font-size="25" fill="#526074">Объем событий, их доля</text>
-  <text x="145" y="501" font-family="Arial, sans-serif" font-size="25" fill="#526074">и задержка поступают</text>
-  <text x="145" y="539" font-family="Arial, sans-serif" font-size="25" fill="#526074">в поток обработки.</text>
+  <text x="145" y="404" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#192235">Симулятор Streamlit</text>
+  <text x="145" y="463" font-family="Arial, sans-serif" font-size="25" fill="#526074">Число событий, доля ошибок</text>
+  <text x="145" y="501" font-family="Arial, sans-serif" font-size="25" fill="#526074">и p95 времени ответа</text>
+  <text x="145" y="539" font-family="Arial, sans-serif" font-size="25" fill="#526074">на синтетических данных.</text>
 
   <rect x="595" y="292" width="410" height="330" rx="18" fill="#ffffff" stroke="#d8dfe8" stroke-width="2"/>
   <text x="630" y="348" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#4569a8">02  ОЦЕНКА</text>
   <text x="630" y="404" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#192235">Потоковый скоринг</text>
-  <text x="630" y="463" font-family="Arial, sans-serif" font-size="25" fill="#526074">Модель сравнивает каждое</text>
-  <text x="630" y="501" font-family="Arial, sans-serif" font-size="25" fill="#526074">наблюдение с порогом</text>
-  <text x="630" y="539" font-family="Arial, sans-serif" font-size="25" fill="#526074">и сохраняет версию.</text>
+  <text x="630" y="463" font-family="Arial, sans-serif" font-size="25" fill="#526074">Isolation Forest оценивает</text>
+  <text x="630" y="501" font-family="Arial, sans-serif" font-size="25" fill="#526074">события из Kafka. Прогнозы</text>
+  <text x="630" y="539" font-family="Arial, sans-serif" font-size="25" fill="#526074">хранятся в PostgreSQL.</text>
 
   <rect x="1080" y="292" width="410" height="330" rx="18" fill="#ffffff" stroke="#d8dfe8" stroke-width="2"/>
   <text x="1115" y="348" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#4569a8">03  ПРОВЕРКА</text>
-  <text x="1115" y="404" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#192235">Сигнал в контексте</text>
-  <text x="1115" y="463" font-family="Arial, sans-serif" font-size="25" fill="#526074">Интерфейс и дашборды</text>
-  <text x="1115" y="501" font-family="Arial, sans-serif" font-size="25" fill="#526074">показывают историю, метки</text>
-  <text x="1115" y="539" font-family="Arial, sans-serif" font-size="25" fill="#526074">и фактические срабатывания.</text>
+  <text x="1115" y="404" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#192235">Проверка сигнала</text>
+  <text x="1115" y="463" font-family="Arial, sans-serif" font-size="25" fill="#526074">Streamlit и Grafana</text>
+  <text x="1115" y="501" font-family="Arial, sans-serif" font-size="25" fill="#526074">показывают, где модель</text>
+  <text x="1115" y="539" font-family="Arial, sans-serif" font-size="25" fill="#526074">заметила сбой или ошиблась.</text>
 
   <path d="M540 457h35" stroke="#4569a8" stroke-width="5" stroke-linecap="round"/>
   <path d="m565 445 14 12-14 12" fill="none" stroke="#4569a8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -34,6 +34,6 @@
   <path d="m1050 445 14 12-14 12" fill="none" stroke="#4569a8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 
   <rect x="110" y="688" width="1380" height="116" rx="18" fill="#e9eef6"/>
-  <text x="146" y="738" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#192235">Результат для аналитика</text>
-  <text x="146" y="779" font-family="Arial, sans-serif" font-size="25" fill="#38485e">Видно, когда возникло отклонение, какие метрики изменились и какая модель выдала сигнал.</text>
+  <text x="146" y="738" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#192235">На 600 тестовых минутах Isolation Forest обнаружил 10 из 10 сбоев. F1 по минутам составила 0,81.</text>
+  <text x="146" y="779" font-family="Arial, sans-serif" font-size="21" fill="#38485e">FastAPI, POST /score на Apple M4 Pro при одном клиенте. Медиана трёх замеров составила 411 запросов/с, p95 ответа 2,68 мс.</text>
 </svg>

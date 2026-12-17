@@ -1,5 +1,3 @@
-"""Simulate minute-level observations and inspect scored anomaly history."""
-
 import os
 import random
 import time
